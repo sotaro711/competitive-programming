@@ -1,22 +1,18 @@
 def select_sort(arr):
-    # 一番端っこの数をそのあとの配列と比較して小さいものと入れ替える
-    for i in range(0, len(arr)):
-        swap(arr, i)
+    for i in range(0, len(arr) - 1):
+        exchange(arr, i)
 
-# arr = [0, 1, 2, 3]
-# print(len(arr))
+def exchange(arr, i):
+    minIndex = i
+    # minのindexを探す
+    for j in range(i+1, len(arr)):
+        if arr[minIndex] > arr[j]:
+            minIndex = j
+    arr[minIndex], arr[i] = arr[i], arr[minIndex]
+    
+    
 
-# for i in range(0, len(arr)):
-#     arr[i] += 1
-#     print(arr[i])
+org_list = [17, 11, 12, 5, 14, 9, 6, 16, 4, 10, 1, 19, 13, 15, 0, 2, 3, 18, 7, 8]
 
-def swap(arr, i):
-    min = i
-    for j in range(i, len(arr)):
-        if arr[min] > arr[j]:
-            min = j
-    arr[i], arr[min] = arr[min], arr[i]
-
-arr = [3, 5, 2, 1, 4]
-select_sort(arr)
-print(arr)
+select_sort(org_list)
+print(org_list)
